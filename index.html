@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Form</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Registration Form Card ── -->
+  <div class="card" id="formCard">
+
+    <div class="card-header">
+      <h1>Create account</h1>
+      <p>Fill in the details below to get started</p>
+    </div>
+
+    <!-- Name field -->
+    <div class="form-group">
+      <label for="fname">
+        Full name
+        <span class="field-hint" id="nameHint"></span>
+      </label>
+      <div class="field-wrap">
+        <span class="field-icon">
+          <!-- Person icon -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </span>
+        <input
+          class="form-input"
+          id="fname"
+          type="text"
+          placeholder="Jane Doe"
+          autocomplete="name"
+        />
+        <span class="field-status" id="nameStatus"></span>
+      </div>
+      <div class="error-msg" id="nameError"></div>
+    </div>
+
+    <!-- Email field -->
+    <div class="form-group">
+      <label for="femail">
+        Email address
+        <span class="field-hint" id="emailHint"></span>
+      </label>
+      <div class="field-wrap">
+        <span class="field-icon">
+          <!-- Mail icon -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <rect width="20" height="16" x="2" y="4" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+        </span>
+        <input
+          class="form-input"
+          id="femail"
+          type="email"
+          placeholder="jane@example.com"
+          autocomplete="email"
+        />
+        <span class="field-status" id="emailStatus"></span>
+      </div>
+      <div class="error-msg" id="emailError"></div>
+    </div>
+
+    <!-- Password field -->
+    <div class="form-group">
+      <label for="fpassword">
+        Password
+        <span class="field-hint">min. 8 characters</span>
+      </label>
+      <div class="field-wrap">
+        <span class="field-icon">
+          <!-- Lock icon -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </span>
+        <input
+          class="form-input"
+          id="fpassword"
+          type="password"
+          placeholder="Create a strong password"
+          autocomplete="new-password"
+        />
+        <span class="field-status" id="passwordStatus"></span>
+      </div>
+      <div class="error-msg" id="passwordError"></div>
+
+      <!-- Password strength meter -->
+      <div class="password-strength" id="strengthMeter" style="display:none">
+        <div class="strength-bar" id="bar1"></div>
+        <div class="strength-bar" id="bar2"></div>
+        <div class="strength-bar" id="bar3"></div>
+        <div class="strength-bar" id="bar4"></div>
+      </div>
+      <div class="strength-label" id="strengthLabel"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <button class="submit-btn" id="submitBtn" disabled>
+      Create account →
+    </button>
+
+    <p class="terms">
+      By registering you agree to our Terms of Service<br/>and Privacy Policy.
+    </p>
+  </div>
+
+  <!-- ── Success Card ── -->
+  <div class="success-card" id="successCard" style="display:none">
+    <div class="success-icon">✓</div>
+    <h2 id="successName">Welcome aboard!</h2>
+    <p>Your account has been created successfully.<br/>Check your inbox for a confirmation email.</p>
+    <div class="success-meta">
+      <div class="success-meta-row">
+        <span class="key">name</span>
+        <span class="val" id="metaName"></span>
+      </div>
+      <div class="success-meta-row">
+        <span class="key">email</span>
+        <span class="val" id="metaEmail"></span>
+      </div>
+      <div class="success-meta-row">
+        <span class="key">status</span>
+        <span class="val" style="color:#22c55e">active</span>
+      </div>
+    </div>
+    <button class="reset-btn" id="resetBtn">Register another</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
